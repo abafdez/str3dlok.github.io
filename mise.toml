@@ -1,0 +1,33 @@
+# Entorno de desarrollo local con mise (https://mise.jdx.dev). Opcional: GitHub Pages no lo usa.
+# Primera vez: `mise trust && mise install && mise run setup`. Después: `mise run serve`.
+
+[tools]
+ruby = "3.3" # la misma versión que usa la publicación (.github/workflows/pages.yml)
+
+[env]
+BUNDLE_PATH = "vendor/bundle" # gemas dentro del proyecto, sin sudo
+
+[tasks.setup]
+description = "Instala las gemas (Jekyll y plugins de GitHub Pages) en vendor/bundle"
+run = "bundle install"
+
+[tasks.serve]
+description = "Arranca la web en http://localhost:4000 con recarga automática"
+run = "bundle exec jekyll serve --livereload"
+
+[tasks.drafts]
+description = "Igual que serve, pero mostrando también los borradores de _drafts/"
+run = "bundle exec jekyll serve --livereload --drafts"
+
+[tasks.build]
+description = "Genera la web en _site/ sin servidor"
+run = "bundle exec jekyll build"
+
+[tasks.check-links]
+description = "Genera la web y comprueba que no haya enlaces internos rotos"
+depends = ["build"]
+run = "ruby .github/comprobar-enlaces.rb _site"
+
+[tasks.update]
+description = "Actualiza a la versión de Jekyll y plugins que use GitHub Pages ahora"
+run = "bundle update github-pages"
