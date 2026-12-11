@@ -11,7 +11,7 @@ image_alt: Logo de Str3Dlok sobre una rejilla técnica
 tags:
   - presentacion
   - diario
-sketchfab: srg-glove-79a3902f37f2482c97520f3f19e419ab
+sketchfab: 79a3902f37f2482c97520f3f19e419ab
 author: Alejandro Baeza
 ---
 
