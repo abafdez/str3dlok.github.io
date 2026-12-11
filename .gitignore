@@ -9,3 +9,6 @@ Thumbs.db
 .bundle/
 vendor/
 Gemfile.lock
+
+# Metadatos que Windows añade a los archivos guardados desde su navegador (gestor de contenidos en WSL)
+*:Zone.Identifier

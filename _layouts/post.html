@@ -20,7 +20,9 @@ layout: default
       <div class="post-body">{% include rutas-base.html html=content %}</div>
 
       {% if page.sketchfab and page.sketchfab != '' %}
-      <div class="embed cut"><iframe title="Modelo 3D" src="https://sketchfab.com/models/{{ page.sketchfab }}/embed?ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy"></iframe></div>
+      {%- comment -%} Vale el ID, «nombre-ID» o el enlace entero: el ID son los 32 caracteres del final {%- endcomment -%}
+      {%- assign sketchfab_id = page.sketchfab | strip | split: '?' | first | split: '#' | first | remove: '/embed' | split: '/' | last | split: '-' | last -%}
+      <div class="embed cut"><iframe title="Modelo 3D" src="https://sketchfab.com/models/{{ sketchfab_id }}/embed?ui_theme=dark&amp;dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy"></iframe></div>
       {% endif %}
       {% if page.youtube and page.youtube != '' %}<div class="center"><a class="btn ghost cut" href="{{ page.youtube }}" target="_blank" rel="noopener">▶ Ver vídeo en YouTube ↗</a></div>{% endif %}
 

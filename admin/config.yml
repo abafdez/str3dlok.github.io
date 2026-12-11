@@ -118,7 +118,7 @@ collections:
         label: Modelo de Sketchfab
         widget: string
         required: false
-        hint: "Solo el ID del modelo: lo que va después de /models/ en la dirección. Se muestra como visor 3D al final."
+        hint: "Pegar el enlace del modelo (https://sketchfab.com/3d-models/…) o solo su ID. Se muestra como visor 3D al final."
       - name: author
         label: Autor
         widget: hidden

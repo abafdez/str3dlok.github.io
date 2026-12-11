@@ -67,6 +67,7 @@ exclude:
   - README.md
   - SECURITY.md
   - _plantillas
+  - "*:Zone.Identifier" # metadatos que Windows añade al guardar desde el gestor en un navegador de Windows
   # Desarrollo local (en Jekyll 3 esta lista sustituye a la de serie, así que hay que repetirlos)
   - Gemfile
   - Gemfile.lock

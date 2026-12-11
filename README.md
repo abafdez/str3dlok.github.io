@@ -103,7 +103,7 @@ Abrir <http://localhost:4000>. La página se recarga sola al guardar cualquier a
 - Para actualizar a la versión que use GitHub Pages en cada momento: `bundle update github-pages`.
 
 ## Campos de cada entrada
-`title`, `date`, `published`, `author`, `image`, `image_alt`, `description` (corta, se ve en la bitácora), `resumen` (amplia, dentro de la entrada) y `tags` (hashtags). Opcionales: `youtube` y `sketchfab`. `published: false` deja la entrada como borrador. La declaración de uso de IA va en el pie de todas las páginas.
+`title`, `date`, `published`, `author`, `image`, `image_alt`, `description` (corta, se ve en la bitácora), `resumen` (amplia, dentro de la entrada) y `tags` (hashtags). Opcionales: `youtube` y `sketchfab` (el enlace del modelo tal cual, `https://sketchfab.com/3d-models/nombre-ID`, o solo el ID; el visor se adapta al ancho y en móvil es más alto para poder girar el modelo). `published: false` deja la entrada como borrador. La declaración de uso de IA va en el pie de todas las páginas.
 
 ## Interfaz
 Tres temas (Oscuro, Claro y Neón) que se guardan en el navegador. Incluye una rejilla que se ilumina bajo el cursor, un botón flotante para ir arriba o abajo, desplazamiento suave en los enlaces internos, migas de pan y navegación anterior/siguiente (también con las flechas del teclado).

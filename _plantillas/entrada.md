@@ -10,7 +10,7 @@ description: "Descripción corta (1-2 frases, máx. ~160 caracteres). Es la que 
 resumen: "Descripción amplia (3-4 frases). Se muestra bajo el título dentro de la entrada."
 tags: [diario, metodologia]               # hashtags cortos, minúsculas, sin tildes ni espacios (usar guion)
 # youtube: https://youtu.be/XXXX          # opcional, se muestra como enlace
-# sketchfab: ID_DEL_MODELO                # opcional, visor 3D embebido
+# sketchfab: ENLACE_O_ID_DEL_MODELO       # opcional, visor 3D embebido
 ---
 
 ## Qué se está investigando
