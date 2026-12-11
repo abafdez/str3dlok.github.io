@@ -7,6 +7,8 @@ backend:
   name: github
   repo: Str3Dlok/str3dlok.github.io
   branch: main
+  auth_type: additions
+  base_url: https://str3dlok-sveltia-auth.alfonso-baeza-fernandez.workers.dev
   commit_messages:
     create: "Crear {{collection}}: {{slug}}"
     update: "Actualizar {{collection}}: {{slug}}"
@@ -110,7 +112,7 @@ collections:
         label: Vídeo de YouTube
         widget: string
         required: false
-        pattern: ['^https://', 'Debe ser un enlace que empiece por https://']
+        pattern: ["^https://", "Debe ser un enlace que empiece por https://"]
         hint: "Enlace al vídeo. Se muestra como botón al final de la entrada."
       - name: sketchfab
         label: Modelo de Sketchfab
@@ -161,7 +163,12 @@ collections:
                     label: Enlace
                     widget: string
                     hint: "/bitacora/ para una página, #lineas para una sección de esta página o https://… para otra web."
-                  - { name: principal, label: Botón principal (dorado), widget: boolean, default: false }
+                  - {
+                      name: principal,
+                      label: Botón principal (dorado),
+                      widget: boolean,
+                      default: false,
+                    }
               - name: cifras
                 label: Cifras
                 widget: list
@@ -187,7 +194,12 @@ collections:
                 fields:
                   - { name: letra, label: Letra, widget: string }
                   - { name: etiqueta, label: Etiqueta, widget: string }
-                  - { name: etiqueta_destacada, label: Etiqueta en dorado, widget: boolean, default: false }
+                  - {
+                      name: etiqueta_destacada,
+                      label: Etiqueta en dorado,
+                      widget: boolean,
+                      default: false,
+                    }
                   - { name: titulo, label: Título, widget: string }
                   - { name: texto, label: Texto, widget: text }
           - name: flujo
@@ -210,7 +222,15 @@ collections:
             fields:
               - { name: etiqueta, label: Etiqueta, widget: string }
               - { name: titulo, label: Título, widget: string }
-              - { name: cantidad, label: Entradas a mostrar, widget: number, value_type: int, min: 1, max: 12, default: 3 }
+              - {
+                  name: cantidad,
+                  label: Entradas a mostrar,
+                  widget: number,
+                  value_type: int,
+                  min: 1,
+                  max: 12,
+                  default: 3,
+                }
               - { name: vacio, label: Texto si no hay entradas, widget: string }
               - { name: boton, label: Texto del botón, widget: string }
 
@@ -220,12 +240,26 @@ collections:
         fields:
           - { name: nombre, label: Nombre, widget: string }
           - { name: alias, label: Alias, widget: string }
-          - { name: cargo, label: Cargo, widget: string, hint: "Para buscadores (datos estructurados)." }
+          - {
+              name: cargo,
+              label: Cargo,
+              widget: string,
+              hint: "Para buscadores (datos estructurados).",
+            }
           - { name: etiqueta, label: Etiqueta superior, widget: string }
           - { name: avatar, label: Imagen, widget: image }
-          - { name: avatar_alt, label: Descripción de la imagen, widget: string }
+          - {
+              name: avatar_alt,
+              label: Descripción de la imagen,
+              widget: string,
+            }
           - { name: entradilla, label: Entradilla, widget: text }
-          - { name: bio, label: Biografía, widget: richtext, editor_components: [] }
+          - {
+              name: bio,
+              label: Biografía,
+              widget: richtext,
+              editor_components: [],
+            }
           - name: facetas
             label: Facetas
             widget: list
@@ -235,7 +269,12 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: string }
           - { name: herramientas, label: Herramientas, widget: list }
-          - { name: temas, label: Temas (solo buscadores), widget: list, hint: "No se muestran: ayudan a los buscadores a saber de qué sabe el autor." }
+          - {
+              name: temas,
+              label: Temas (solo buscadores),
+              widget: list,
+              hint: "No se muestran: ayudan a los buscadores a saber de qué sabe el autor.",
+            }
           - { name: email, label: Email, widget: string }
           - name: redes
             label: Redes
@@ -252,7 +291,12 @@ collections:
                   - { label: ArtStation, value: artstation }
                   - { label: Instagram, value: instagram }
                   - { label: X, value: x }
-              - { name: url, label: Enlace, widget: string, pattern: ['^https://', 'Debe empezar por https://'] }
+              - {
+                  name: url,
+                  label: Enlace,
+                  widget: string,
+                  pattern: ["^https://", "Debe empezar por https://"],
+                }
 
       - name: sitio
         label: Menú y pie
@@ -265,7 +309,12 @@ collections:
             fields:
               - { name: texto, label: Texto, widget: string }
               - { name: enlace, label: Enlace, widget: string }
-              - { name: clave, label: Clave, widget: string, hint: "Igual que el campo nav de la página, para marcarla como activa." }
+              - {
+                  name: clave,
+                  label: Clave,
+                  widget: string,
+                  hint: "Igual que el campo nav de la página, para marcarla como activa.",
+                }
           - name: pie
             label: Pie
             widget: object
