@@ -1,13 +1,15 @@
 ---
-title: "Hola, soy Alejandro Baeza (Str3Dlok)"
+title: Hola, soy Alejandro Baeza (Str3Dlok)
 date: 2026-11-21 10:00:00 +0100
 published: true
-author: "Alejandro Baeza"
+description: 'Presentación rápida: de los caballos a los polígonos, y de ahí a una tesis doctoral. test change'
+resumen: 'Abro esta bitácora presentándome. Soy artista técnico 3D, desarrollador de videojuegos y docente, y durante los próximos años usaré este espacio como diario de mi tesis doctoral. Eso sí: con un poco de humor, que la vida es muy larga para tomársela siempre en serio.'
 image: /assets/img/posts/2026-11-21-presentacion.webp
-image_alt: "Logo de Str3Dlok sobre una rejilla técnica"
-description: "Presentación rápida: de los caballos a los polígonos, y de ahí a una tesis doctoral."
-resumen: "Abro esta bitácora presentándome. Soy artista técnico 3D, desarrollador de videojuegos y docente, y durante los próximos años usaré este espacio como diario de mi tesis doctoral. Eso sí: con un poco de humor, que la vida es muy larga para tomársela siempre en serio."
-tags: [presentacion, diario]
+image_alt: Logo de Str3Dlok sobre una rejilla técnica
+tags:
+  - presentacion
+  - diario
+author: Alejandro Baeza
 ---
 
 ## Quién soy
