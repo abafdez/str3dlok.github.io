@@ -136,8 +136,7 @@ collections:
     label: Páginas
     icon: web
     description: Textos de las páginas fijas. En los títulos se puede usar **negrita** (sale en dorado) y [enlaces](#ancla).
-    editor:
-      preview: false
+    # La vista previa de cada archivo es una plantilla de admin/vista-previa/ (inicio.js, perfil.js, sitio.js)
     files:
       - name: inicio
         label: Inicio
