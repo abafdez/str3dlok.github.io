@@ -108,17 +108,6 @@ collections:
         widget: list
         required: false
         hint: "Cortos, en minúsculas, sin tildes ni espacios (usar guion): metodologia, fotogrametria, diario…"
-      - name: youtube
-        label: Vídeo de YouTube
-        widget: string
-        required: false
-        pattern: ["^https://", "Debe ser un enlace que empiece por https://"]
-        hint: "Enlace al vídeo. Se muestra como botón al final de la entrada."
-      - name: sketchfab
-        label: Modelo de Sketchfab
-        widget: string
-        required: false
-        hint: "Pegar el enlace del modelo (https://sketchfab.com/3d-models/…) o solo su ID. Se muestra como visor 3D al final."
       - name: author
         label: Autor
         widget: hidden
@@ -126,10 +115,10 @@ collections:
       - name: body
         label: Texto
         widget: richtext
-        hint: "Usa títulos de nivel 2 para las secciones (Qué se está investigando, Qué se ha descubierto, A tener en cuenta…)."
-        # Componentes disponibles en el editor. Los componentes propios (carrusel, comparador, modelo 3D…)
-        # se registran en admin/componentes.js y hay que añadir aquí su id.
-        editor_components: [image, code-block, table, hr]
+        hint: "Usa títulos de nivel 2 para las secciones (Qué se está investigando, Qué se ha descubierto, A tener en cuenta…). Vídeos de YouTube y modelos 3D: menú «Insertar», donde quieras dentro del texto."
+        # Componentes del menú «Insertar». Los propios están en admin/componentes/ (uno por archivo):
+        # al crear uno nuevo, añadir aquí su id y su <script> en admin/index.html.
+        editor_components: [image, youtube, sketchfab, code-block, table, hr]
 
   # ───────────────────────── Páginas (archivos de _data) ─────────────────────────
   - name: paginas

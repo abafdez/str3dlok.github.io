@@ -11,7 +11,6 @@ image_alt: Logo de Str3Dlok sobre una rejilla técnica
 tags:
   - presentacion
   - diario
-sketchfab: srg-glove-79a3902f37f2482c97520f3f19e419ab
 author: Alejandro Baeza
 ---
 
@@ -34,3 +33,5 @@ Buena pregunta. Voy a hacer una tesis doctoral, sí, pero sigo siendo un chaval 
 Parte del trabajo está sujeto a acuerdos de confidencialidad, así que aquí encontrarás el proceso y las ideas, no los resultados completos; esos llegarán cuando se puedan publicar.
 
 Proyectos como este me mantienen vivo y activo de cara al futuro. Y como no podía ser de otra forma: **¡que viva Blender y que viva el open source!**
+
+<figure data-cmp="sketchfab" data-id="79a3902f37f2482c97520f3f19e419ab"><div class="embed cut"><iframe title="Modelo 3D" src="https://sketchfab.com/models/79a3902f37f2482c97520f3f19e419ab/embed?ui_theme=dark&amp;dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe></div></figure>

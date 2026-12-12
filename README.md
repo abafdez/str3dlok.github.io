@@ -40,7 +40,7 @@ En <https://str3dlok.github.io/admin/> se editan las entradas de la bitácora y 
 **En local**: con `bundle exec jekyll serve` en marcha, abrir <http://localhost:4000/admin/> en Chrome o Edge y pulsar «Work with Local Repository» eligiendo la carpeta del repositorio. Los cambios se escriben en los archivos y se suben con git como cualquier otro.
 
 Qué se puede editar:
-- **Bitácora**: crear, editar y borrar entradas. Las imágenes que se suben se convierten a WebP (máx. 1600 px) y van a `assets/img/posts/`. «Publicada» desactivado = borrador.
+- **Bitácora**: crear, editar y borrar entradas. Las imágenes que se suben se convierten a WebP (máx. 1600 px) y van a `assets/img/posts/`. «Publicada» desactivado = borrador. Vídeos y modelos 3D se insertan en el texto (ver «Componentes del texto»).
 - **Páginas**: inicio, perfil y contacto, y menú y pie. En los títulos, `**palabra**` sale en dorado y `[texto](#ancla)` es un enlace.
 
 La configuración está en `admin/config.yml`. Las redes también están en `_config.yml` (`social.links`, para el SEO): si cambian, actualizar ambos sitios.
@@ -73,17 +73,38 @@ Lo que no se puede ver igual que en la web se indica con un aviso discontinuo (e
 
 Documentación de Sveltia: [plantillas](https://sveltiacms.app/docs/api/preview-templates) y [estilos](https://sveltiacms.app/docs/api/preview-styles) de la vista previa.
 
-## Componentes del texto (en preparación)
-Las piezas especiales dentro de una entrada (carrusel de imágenes, comparador antes/después, visor 3D…) siguen esta convención para que funcionen igual en el gestor, en Jekyll y si algún día se cambia de generador:
+## Componentes del texto
+Dentro de una entrada se pueden poner piezas especiales en cualquier punto del texto, y moverlas o borrarlas como un párrafo más. En el gestor están en el menú **Insertar** del editor:
 
-- **En el Markdown** son un bloque HTML en su propia línea, con `data-cmp="nombre"` en el elemento raíz. Sin JavaScript se tienen que ver bien (por ejemplo, las imágenes una debajo de otra). Kramdown no procesa el Markdown dentro de esos bloques, así que los pies van en texto o HTML.
+| Componente | Qué pide | Qué sale en la web |
+|---|---|---|
+| **Vídeo de YouTube** | El enlace del vídeo (cualquier formato; si lleva minuto, `?t=…`, empieza ahí) y un pie opcional | Reproductor 16:9 de `youtube-nocookie.com` (sin cookies hasta que se pulsa) |
+| **Modelo 3D (Sketchfab)** | El enlace del modelo o solo su ID, y un pie opcional | Visor 3D de Sketchfab |
+
+En la vista previa del gestor, los vídeos de YouTube se ven como miniatura: YouTube no los reproduce dentro del gestor (error 153), pero en la web sí.
+
+### Cómo están hechos
+Todos siguen la misma convención, para que funcionen igual en el gestor, en Jekyll (sin plugins) y si algún día se cambia de generador:
+
+- **En el Markdown** cada componente es **una línea de HTML** con `data-cmp="nombre"` en la raíz. Los datos que el gestor necesita para volver a editarlo van en atributos `data-*`; el pie, en `<figcaption>`. Se tiene que ver bien sin JavaScript. Kramdown no procesa el Markdown dentro de esos bloques, así que el pie es texto.
   ```html
-  <figure data-cmp="comparar"><img src="/assets/img/posts/antes.webp" alt="Antes"><img src="/assets/img/posts/despues.webp" alt="Después"><figcaption>Antes y después</figcaption></figure>
+  <figure data-cmp="youtube" data-id="M7lc1UVf-VE" data-inicio="90"><div class="embed cut"><iframe title="…" src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?start=90" …></iframe></div><figcaption>Pie</figcaption></figure>
   ```
-- **En el gestor**: `CMS.registerEditorComponent` en `admin/componentes.js` (campos, `pattern`, `toBlock` y `toPreview`), y añadir su id en `editor_components` del campo `body` en `admin/config.yml`.
-- **En la web**: estilos en `assets/css/style.css` y, si necesita interacción, un módulo en `assets/js/cmp/nombre.js` que se carga solo en las páginas donde aparece.
+- **En el gestor**, un archivo por componente en `admin/componentes/`. `comun.js` tiene `CMP.registrar()`, que convierte una definición corta en un componente de Sveltia (busca la línea en el Markdown, la convierte en formulario y al revés, y genera su vista previa):
+  ```js
+  CMP.registrar({
+    id: 'nombre', label: 'Nombre visible', icon: 'icono_material', fields: [ /* campos de Sveltia; «pie» va al <figcaption> */ ],
+    leer: (atributos, pie) => ({ /* valores del formulario a partir de los data-* */ }),
+    escribir: (valores) => ({ atributos: { /* data-* */ }, interior: '<div>…</div>' }),
+    aviso: (valores) => '',          // opcional: qué falta, solo se ve en el gestor
+    interiorGestor: (valores) => '', // opcional: otro interior solo para la vista previa
+  });
+  ```
+- **En la web**: estilos en `assets/css/style.css` (sección «Componentes del texto») y, si necesita interacción (carrusel, comparador…), un módulo en `assets/js/cmp/nombre.js` que se carga solo en las páginas donde aparece (aún no hay ninguno).
 
-Las imágenes con pie que inserta el propio gestor ya se guardan así (`<figure><img><figcaption>`) y tienen estilo.
+**Añadir un componente**: crear `admin/componentes/nombre.js` copiando `youtube.js` o `sketchfab.js`, añadir su `<script>` en `admin/index.html` (después de `comun.js`), su id en `editor_components` del campo `body` en `admin/config.yml`, y sus estilos.
+
+Las imágenes con pie que inserta el propio gestor (botón de imagen) se guardan como `<figure><img><figcaption>` y también tienen estilo.
 
 ## Modo desarrollo (ver la web en local)
 GitHub Pages construye la web sola en cada `push`, así que esto solo hace falta para probar cambios antes de subirlos. Se necesita Ruby (con Bundler) y las herramientas para compilar algunas gemas.

@@ -220,6 +220,12 @@ a.tag:hover,.tag.a{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 
 .article blockquote,.note{border-left:2px solid var(--gold);background:var(--gold-soft);padding:14px 18px;font-size:.9rem;color:var(--body);margin:28px 0}
 .embed{--c:18px;aspect-ratio:16/9;border:1px solid var(--line);margin:28px 0}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* --- Componentes del texto (data-cmp) ---
+   Bloques que se insertan en cualquier punto de una entrada desde el gestor (admin/componentes/).
+   Raíz <figure data-cmp="nombre">, contenido y <figcaption> opcional; ver README. */
+.post-body figure[data-cmp] .embed{margin:0}
+.post-body figure[data-cmp]:empty{display:none}
+[data-cmp="youtube"] .embed{aspect-ratio:16/9;height:auto}   /* el vídeo siempre 16:9, también en móvil */
 .post-tags{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);gap:12px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:48px auto 0}
 .pn a{--c:14px;display:block;padding:18px 20px;border:1px solid var(--line);background:var(--panel);transition:border-color .25s,transform .25s var(--ease)}
