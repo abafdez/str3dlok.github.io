@@ -7,10 +7,23 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Gestor de contenidos · Str3Dlok</title>
   <link rel="icon" href="../favicon.ico" sizes="any">
+  <!-- Formulario más compacto (campos en dos columnas): solo la interfaz del gestor -->
+  <link rel="stylesheet" href="formulario.css">
 </head>
 <body>
   <!-- Sin versión fija: así recibe las correcciones de Sveltia automáticamente (recomendación oficial) -->
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <!-- Componentes del texto (menú «Insertar»): uno por archivo, ver README -->
+  <script src="componentes/comun.js"></script>
+  <script src="componentes/youtube.js"></script>
+  <script src="componentes/sketchfab.js"></script>
+  <script src="componentes/comparar.js"></script>
+  <script src="componentes/versiones.js"></script>
+  <script src="componentes/galeria.js"></script>
+  <script src="componentes/rejilla.js"></script>
+  <script src="componentes/anotaciones.js"></script>
+  <!-- La misma interacción que en la web, para la vista previa (la arranca vista-previa/entrada.js) -->
+  <script src="../assets/js/componentes.js"></script>
   <!-- Vista previa con el diseño de la web: una plantilla por layout o página (ver README) -->
   <script src="vista-previa/comun.js"></script>
   <script src="vista-previa/entrada.js"></script>

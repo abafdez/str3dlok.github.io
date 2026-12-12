@@ -56,11 +56,6 @@
       return /^(https?:|blob:|data:)/.test(ruta) ? ruta : new URL(ruta.replace(/^\//, ''), BASE).href;
     },
 
-    /** Misma regla que _layouts/post.html: vale el ID, «nombre-ID» o el enlace entero */
-    sketchfabId(v) {
-      return String(v || '').trim().split('?')[0].split('#')[0].replace('/embed', '').split('/').pop().split('-').pop();
-    },
-
     /** Immutable → objeto normal (las plantillas trabajan con datos planos) */
     datos: (entry) => (entry.get('data') ? entry.get('data').toJS() : {}),
 

@@ -77,12 +77,12 @@ collections:
         format: "YYYY-MM-DD HH:mm:ss ZZ"
         input_timezone: Europe/Madrid
         default: "{{now}}"
-        hint: "La fecha forma parte del nombre del archivo y de la dirección de la entrada: cambiarla después no cambia la dirección."
+        hint: "Forma parte de la dirección de la entrada: cambiarla después no la cambia."
       - name: published
         label: Publicada
         widget: boolean
         default: true
-        hint: "Desactivado = borrador: se guarda en GitHub pero no aparece en la web."
+        hint: "Desactivada = borrador: se guarda pero no sale en la web."
       - name: description
         label: Descripción corta
         widget: text
@@ -97,28 +97,17 @@ collections:
         label: Imagen de cabecera
         widget: image
         required: false
-        hint: "Formato apaisado, idealmente 1600×900. Se usa como miniatura, cabecera y vista previa en redes. Se convierte a WebP sola."
+        hint: "Apaisada, idealmente 1600×900. Miniatura, cabecera y vista previa en redes."
       - name: image_alt
         label: Descripción de la imagen
-        widget: string
+        widget: text
         required: false
-        hint: "Qué se ve en la imagen, para lectores de pantalla y buscadores."
+        hint: "Qué se ve, para lectores de pantalla y buscadores."
       - name: tags
         label: Hashtags
         widget: list
         required: false
         hint: "Cortos, en minúsculas, sin tildes ni espacios (usar guion): metodologia, fotogrametria, diario…"
-      - name: youtube
-        label: Vídeo de YouTube
-        widget: string
-        required: false
-        pattern: ["^https://", "Debe ser un enlace que empiece por https://"]
-        hint: "Enlace al vídeo. Se muestra como botón al final de la entrada."
-      - name: sketchfab
-        label: Modelo de Sketchfab
-        widget: string
-        required: false
-        hint: "Pegar el enlace del modelo (https://sketchfab.com/3d-models/…) o solo su ID. Se muestra como visor 3D al final."
       - name: author
         label: Autor
         widget: hidden
@@ -126,10 +115,10 @@ collections:
       - name: body
         label: Texto
         widget: richtext
-        hint: "Usa títulos de nivel 2 para las secciones (Qué se está investigando, Qué se ha descubierto, A tener en cuenta…)."
-        # Componentes disponibles en el editor. Los componentes propios (carrusel, comparador, modelo 3D…)
-        # se registran en admin/componentes.js y hay que añadir aquí su id.
-        editor_components: [image, code-block, table, hr]
+        hint: "Usa títulos de nivel 2 para las secciones (Qué se está investigando, Qué se ha descubierto, A tener en cuenta…). Galerías, comparar imágenes, versiones, vídeos de YouTube, modelos 3D…: menú «Insertar», donde quieras dentro del texto."
+        # Componentes del menú «Insertar». Los propios están en admin/componentes/ (uno por archivo):
+        # al crear uno nuevo, añadir aquí su id y su <script> en admin/index.html.
+        editor_components: [image, galeria, comparar, versiones, rejilla, anotaciones, youtube, sketchfab, code-block, table, hr]
 
   # ───────────────────────── Páginas (archivos de _data) ─────────────────────────
   - name: paginas
@@ -250,7 +239,7 @@ collections:
           - {
               name: avatar_alt,
               label: Descripción de la imagen,
-              widget: string,
+              widget: text,
             }
           - { name: entradilla, label: Entradilla, widget: text }
           - {
