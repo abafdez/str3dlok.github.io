@@ -88,13 +88,22 @@ Dentro de una entrada se pueden poner piezas especiales en cualquier punto del t
 |---|---|---|
 | **Vídeo de YouTube** | El enlace del vídeo (cualquier formato; si lleva minuto, `?t=…`, empieza ahí) y un pie opcional | Reproductor 16:9 de `youtube-nocookie.com` (sin cookies hasta que se pulsa) |
 | **Modelo 3D (Sketchfab)** | El enlace del modelo o solo su ID, y un pie opcional | Visor 3D de Sketchfab |
+| **Galería (carrusel)** | 2 o más imágenes (cada una con su texto y pie opcional), el formato del marco (16:9, 4:3, 1:1, 3:4) y un pie | Carrusel que se desliza con el dedo, con flechas, puntos y contador |
+| **Comparar imágenes** | Imagen A y B con sus etiquetas, el corte (izquierda/derecha, arriba/abajo, en ángulo o fundido), el ángulo, la posición inicial y si se mueve sola | La B encima de la A: la línea sigue al ratón (o al dedo) y, si nadie la toca, a los 2 s va y viene despacio. El lector puede cambiar el corte con el botón de la esquina |
+| **Versiones de una imagen** | 2 o más versiones (nombre del botón, imagen y texto) y un pie | Botones encima de la imagen para pasar de una versión a otra (malla, texturas, render…) |
+| **Imágenes en rejilla** | 2 o más imágenes y el número de columnas (2-4) | Imágenes cuadradas en fila; en el móvil, 2 columnas como mucho |
+| **Imagen con anotaciones** | Una imagen y sus puntos (posición X/Y en %, título y texto) | Puntos numerados que abren su nota al pulsarlos |
 
-En la vista previa del gestor, los vídeos de YouTube se ven como miniatura: YouTube no los reproduce dentro del gestor (error 153), pero en la web sí.
+En la vista previa del gestor, los vídeos de YouTube se ven como miniatura: YouTube no los reproduce dentro del gestor (error 153), pero en la web sí. Los demás funcionan igual que en la web; en las anotaciones, además, al pasar el ratón por la imagen se ven las coordenadas para colocar los puntos.
+
+**Ampliar imágenes**: cualquier imagen del texto se abre a pantalla completa al pulsarla (en galerías, rejillas y versiones se puede pasar a las demás con las flechas). No hace falta hacer nada: lo hace la web sola, salvo en el comparador y las anotaciones, donde el clic ya sirve para otra cosa.
+
+Sin JavaScript todo se sigue viendo: las imágenes una tras otra (el comparador, lado a lado) y las notas de las anotaciones en lista. Se respeta la opción del sistema «reducir movimiento» (el comparador no se mueve solo).
 
 ### Cómo están hechos
 Todos siguen la misma convención, para que funcionen igual en el gestor, en Jekyll (sin plugins) y si algún día se cambia de generador:
 
-- **En el Markdown** cada componente es **una línea de HTML** con `data-cmp="nombre"` en la raíz. Los datos que el gestor necesita para volver a editarlo van en atributos `data-*`; el pie, en `<figcaption>`. Se tiene que ver bien sin JavaScript. Kramdown no procesa el Markdown dentro de esos bloques, así que el pie es texto.
+- **En el Markdown** cada componente es **una línea de HTML** con `data-cmp="nombre"` en la raíz. Los ajustes van en atributos `data-*`; el pie, en `<figcaption>`; las imágenes, como `<img>` dentro (con sus propios `data-*` si hace falta, p. ej. `data-nombre` en las versiones). Al volver a editar, el gestor lo lee todo de ese HTML. Se tiene que ver bien sin JavaScript. Kramdown no procesa el Markdown dentro de esos bloques, así que el pie es texto.
   ```html
   <figure data-cmp="youtube" data-id="M7lc1UVf-VE" data-inicio="90"><div class="embed cut"><iframe title="…" src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?start=90" …></iframe></div><figcaption>Pie</figcaption></figure>
   ```
@@ -102,15 +111,16 @@ Todos siguen la misma convención, para que funcionen igual en el gestor, en Jek
   ```js
   CMP.registrar({
     id: 'nombre', label: 'Nombre visible', icon: 'icono_material', fields: [ /* campos de Sveltia; «pie» va al <figcaption> */ ],
-    leer: (atributos, pie) => ({ /* valores del formulario a partir de los data-* */ }),
+    leer: (atributos, pie, figura) => ({ /* valores del formulario a partir de los data-* y del <figure> ya analizado */ }),
     escribir: (valores) => ({ atributos: { /* data-* */ }, interior: '<div>…</div>' }),
     aviso: (valores) => '',          // opcional: qué falta, solo se ve en el gestor
     interiorGestor: (valores) => '', // opcional: otro interior solo para la vista previa
   });
   ```
-- **En la web**: estilos en `assets/css/style.css` (sección «Componentes del texto») y, si necesita interacción (carrusel, comparador…), un módulo en `assets/js/cmp/nombre.js` que se carga solo en las páginas donde aparece (aún no hay ninguno).
+  Para imágenes: `CMP.img(ruta, alt, { nombre: 'Malla' })` escribe un `<img>` y `CMP.imagenes(figura)` los lee como `{ src, alt, nombre… }`. En la vista previa, las imágenes recién subidas (aún sin guardar) se muestran solas.
+- **En la web**: estilos en `assets/css/style.css` (sección «Componentes del texto») y la interacción en `assets/js/componentes.js` (una función por componente en `tipos.nombre`, más el visor de imágenes). Lo carga `_layouts/post.html`, y también `admin/index.html` para que la vista previa (`vista-previa/entrada.js`) funcione igual que la web.
 
-**Añadir un componente**: crear `admin/componentes/nombre.js` copiando `youtube.js` o `sketchfab.js`, añadir su `<script>` en `admin/index.html` (después de `comun.js`), su id en `editor_components` del campo `body` en `admin/config.yml`, y sus estilos.
+**Añadir un componente**: crear `admin/componentes/nombre.js` copiando el más parecido (`youtube.js` para un enlace, `rejilla.js` para una lista de imágenes, `comparar.js` para varios ajustes), añadir su `<script>` en `admin/index.html` (después de `comun.js`), su id en `editor_components` del campo `body` en `admin/config.yml`, sus estilos y, si es interactivo, su `tipos.nombre` en `assets/js/componentes.js`.
 
 Las imágenes con pie que inserta el propio gestor (botón de imagen) se guardan como `<figure><img><figcaption>` y también tienen estilo.
 

@@ -226,6 +226,100 @@ a.tag:hover,.tag.a{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 
 .post-body figure[data-cmp] .embed{margin:0}
 .post-body figure[data-cmp]:empty{display:none}
 [data-cmp="youtube"] .embed{aspect-ratio:16/9;height:auto}   /* el vídeo siempre 16:9, también en móvil */
+/* Imágenes de los componentes: sin el marco ni el margen de las imágenes sueltas */
+.post-body figure[data-cmp] img{display:block;width:100%;height:auto;margin:0}
+.post-body img[data-ampliable]{cursor:zoom-in}
+/* Botones comunes: flechas de galería y visor */
+.cmp-flecha{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;display:grid;place-items:center;font-size:1.5rem;line-height:1;color:var(--text);background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
+.cmp-flecha:hover{border-color:var(--gold);color:var(--gold)}
+.cmp-flecha:disabled{opacity:.25;cursor:default}
+.cmp-ant{left:10px}.cmp-sig{right:10px}
+
+/* Comparar. Sin JavaScript: las dos imágenes lado a lado. Con él: B encima de A, recortada por la línea */
+.cmp-comparar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-cmp="comparar"]{position:relative}
+[data-cmp-listo] .cmp-comparar{display:block;position:relative;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+[data-cmp-listo] .cmp-comparar img+img{position:absolute;inset:0;height:100%;object-fit:cover}
+.cmp-comparar:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.cmp-linea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cmp-linea line{stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(0,0,0,.6))}
+.cmp-tirador{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);pointer-events:none;display:grid;place-items:center}
+.cmp-tirador::before{content:"";width:14px;height:8px;background:var(--gold);clip-path:polygon(0 50%,35% 0,35% 100%,0 50%,100% 50%,65% 0,65% 100%,100% 50%)}
+.cmp-etiqueta{position:absolute;z-index:2;pointer-events:none;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:color-mix(in srgb,var(--bg) 75%,transparent);border:1px solid var(--line);padding:4px 8px}
+.cmp-comparar:not(:has(.cmp-linea)) img{border:1px solid var(--line)}
+.cmp-barra{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);pointer-events:none;display:none}
+[data-modo-actual="fundido"] .cmp-barra{display:block}
+[data-modo-actual="fundido"] .cmp-linea,[data-modo-actual="fundido"] .cmp-tirador{display:none}
+[data-modo-actual="fundido"] .cmp-comparar{cursor:ew-resize}
+.cmp-ajustes{position:absolute;top:10px;right:10px;z-index:4;width:32px;height:32px;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 75%,transparent);border:1px solid var(--line);color:var(--muted);cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,color .2s}
+[data-cmp="comparar"]:hover .cmp-ajustes,.cmp-ajustes:focus-visible,.cmp-ajustes[aria-expanded="true"]{opacity:1}
+.cmp-ajustes:hover,.cmp-ajustes[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+.cmp-ajustes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cmp-menu{position:absolute;top:48px;right:10px;z-index:4;display:flex;flex-direction:column;min-width:170px;background:var(--panel);border:1px solid var(--line);padding:4px}
+.cmp-menu button{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:9px 12px;background:none;border:0;color:var(--body);cursor:pointer}
+.cmp-menu button:hover,.cmp-menu button:focus-visible{background:var(--gold-soft);color:var(--gold)}
+.cmp-menu button[aria-pressed="true"]{color:var(--gold)}
+.cmp-menu button[aria-pressed="true"]::before{content:"● "}
+
+/* Versiones. Sin JavaScript: una imagen debajo de otra. Con él: todas en el mismo sitio, se ve la elegida */
+.cmp-versiones{display:grid;gap:12px}
+[data-cmp-listo] .cmp-versiones{gap:0;border:1px solid var(--line)}
+[data-cmp-listo] .cmp-versiones img{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+[data-cmp-listo] .cmp-versiones img.on{opacity:1;visibility:visible}
+.cmp-pestanas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cmp-pestanas button{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.cmp-pestanas button:hover{border-color:var(--gold);color:var(--gold)}
+.cmp-pestanas button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+
+/* Galería: carrusel con scroll-snap (se desliza también sin JavaScript) */
+.cmp-galeria-marco{position:relative}
+.cmp-galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;border:1px solid var(--line);background:var(--panel)}
+[data-cmp-listo] .cmp-galeria{scrollbar-width:none}
+[data-cmp-listo] .cmp-galeria::-webkit-scrollbar{display:none}
+.cmp-galeria:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.cmp-diapo{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:16/9}
+[data-proporcion="4-3"] .cmp-diapo{aspect-ratio:4/3}
+[data-proporcion="1-1"] .cmp-diapo{aspect-ratio:1}
+[data-proporcion="3-4"] .cmp-diapo{aspect-ratio:3/4}
+.post-body figure[data-cmp] .cmp-diapo img{width:100%;height:100%;object-fit:contain}
+.cmp-diapo-pie{position:absolute;left:0;right:0;bottom:0;margin:0!important;padding:8px 14px;font-size:.82rem!important;color:var(--text)!important;background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.cmp-galeria-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:.7rem;color:var(--dim)}
+.cmp-puntos{display:flex;gap:6px}
+.cmp-puntos button{width:8px;height:8px;padding:0;border:1px solid var(--faint);background:none;cursor:pointer;transform:rotate(45deg)}
+.cmp-puntos button[aria-current="true"]{background:var(--gold);border-color:var(--gold)}
+
+/* Rejilla: 2-4 columnas; en el móvil, 2 como mucho */
+.cmp-rejilla{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:8px}
+[data-columnas="3"] .cmp-rejilla{--cols:3}
+[data-columnas="4"] .cmp-rejilla{--cols:4}
+.post-body .cmp-rejilla img{aspect-ratio:1;object-fit:cover;height:100%;border:1px solid var(--line)}
+@media (max-width:560px){[data-columnas] .cmp-rejilla{--cols:2}[data-columnas="2"] .cmp-rejilla{--cols:1}}
+
+/* Anotaciones: puntos numerados sobre la imagen. Sin JavaScript, las notas en lista debajo */
+.cmp-anotaciones{position:relative;border:1px solid var(--line)}
+.cmp-punto{position:absolute;z-index:2;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 .75rem/1 var(--mono);color:var(--bg);background:var(--gold);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--gold),0 0 14px var(--glow);cursor:pointer;padding:0}
+button.cmp-punto:hover,button.cmp-punto[aria-expanded="true"]{transform:translate(-50%,-50%) scale(1.15)}
+button.cmp-punto{transition:transform .2s var(--ease)}
+.cmp-notas{margin:12px 0 0;font-size:.9rem}
+.article .cmp-notas li{margin-bottom:6px}
+.cmp-notas b{color:var(--text);font-weight:600}
+[data-cmp-listo] .cmp-notas{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cmp-burbuja{position:absolute;z-index:3;width:min(280px,70%);transform:translate(18px,-50%);background:var(--panel);border:1px solid var(--gold);padding:10px 14px;font-size:.85rem;color:var(--body);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.cmp-burbuja.izq{transform:translate(calc(-100% - 18px),-50%)}
+.cmp-burbuja.arriba{transform:translate(18px,-100%)}
+.cmp-burbuja.izq.arriba{transform:translate(calc(-100% - 18px),-100%)}
+.cmp-burbuja b{display:block;color:var(--gold);font-weight:600;margin-bottom:2px}
+.cmp-coords{position:absolute;left:8px;bottom:8px;z-index:3;font-size:.7rem;padding:3px 7px;background:var(--bg);color:var(--gold);border:1px solid var(--gold);pointer-events:none}
+
+/* Visor de imágenes ampliadas */
+.cmp-visor{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:48px 64px;border:0;background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--text)}
+.cmp-visor[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.cmp-visor::backdrop{background:rgba(0,0,0,.6)}
+.cmp-visor img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border:1px solid var(--line)}
+.cmp-visor-pie{font-size:.72rem;color:var(--muted);text-align:center;white-space:pre}
+.cmp-visor-cerrar{position:absolute;top:14px;right:14px;width:40px;height:40px;font-size:1.6rem;line-height:1;background:none;border:1px solid var(--line);color:var(--text);cursor:pointer}
+.cmp-visor-cerrar:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:560px){.cmp-visor{padding:56px 12px}.cmp-visor .cmp-flecha{top:auto;bottom:14px;transform:none}}
 .post-tags{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);gap:12px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:48px auto 0}
 .pn a{--c:14px;display:block;padding:18px 20px;border:1px solid var(--line);background:var(--panel);transition:border-color .25s,transform .25s var(--ease)}

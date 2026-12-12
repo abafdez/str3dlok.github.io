@@ -2,8 +2,22 @@
 (function () {
   const { campo, fecha, imagen, datos, Pagina } = window.VP;
 
+  const { useRef, useEffect } = CMS.React;
+
   const Entrada = ({ entry, widgetFor, getAsset }) => {
     const d = datos(entry);
+    // Da vida a los componentes del texto (comparador, galería…) con el mismo código que la web
+    const cuerpo = useRef(null);
+    // (también cuando Sveltia cambia un trozo, p. ej. al terminar de cargar una imagen recién subida)
+    useEffect(() => {
+      const el = cuerpo.current;
+      if (!el || !window.Componentes) return;
+      const iniciar = () => window.Componentes.iniciar(el, { gestor: true });
+      iniciar();
+      const vigia = new MutationObserver(iniciar);
+      vigia.observe(el, { childList: true, subtree: true });
+      return () => vigia.disconnect();
+    }, []);
     const tags = Array.isArray(d.tags) ? d.tags : [];
     const resumenCampo = d.resumen ? 'resumen' : 'description';
 
@@ -29,7 +43,7 @@
               <p class="resumen" ...${campo(resumenCampo)}>${d.resumen || d.description}</p>
             </div>
 
-            <div class="post-body">${widgetFor('body')}</div>
+            <div class="post-body" ref=${cuerpo}>${widgetFor('body')}</div>
 
             <div class="post-tags center" ...${campo('tags')}>
               <span class="mono">Hashtags</span>

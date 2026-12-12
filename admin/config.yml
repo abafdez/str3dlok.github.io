@@ -115,10 +115,10 @@ collections:
       - name: body
         label: Texto
         widget: richtext
-        hint: "Usa títulos de nivel 2 para las secciones (Qué se está investigando, Qué se ha descubierto, A tener en cuenta…). Vídeos de YouTube y modelos 3D: menú «Insertar», donde quieras dentro del texto."
+        hint: "Usa títulos de nivel 2 para las secciones (Qué se está investigando, Qué se ha descubierto, A tener en cuenta…). Galerías, comparar imágenes, versiones, vídeos de YouTube, modelos 3D…: menú «Insertar», donde quieras dentro del texto."
         # Componentes del menú «Insertar». Los propios están en admin/componentes/ (uno por archivo):
         # al crear uno nuevo, añadir aquí su id y su <script> en admin/index.html.
-        editor_components: [image, youtube, sketchfab, code-block, table, hr]
+        editor_components: [image, galeria, comparar, versiones, rejilla, anotaciones, youtube, sketchfab, code-block, table, hr]
 
   # ───────────────────────── Páginas (archivos de _data) ─────────────────────────
   - name: paginas
