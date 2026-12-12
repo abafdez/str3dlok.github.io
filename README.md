@@ -10,7 +10,7 @@ Web y bitácora de la investigación doctoral de Alejandro Baeza (Str3Dlok). Est
 - `_posts/`: una entrada por archivo, con el nombre `AAAA-MM-DD-titulo.md`.
 - `_plantillas/entrada.md`: plantilla con todos los campos de una entrada para quien escriba a mano (no se publica).
 - `_includes/`: piezas reutilizables. `md-linea.html` (Markdown en línea para títulos), `url.html` (enlaces escritos en el gestor), `icono-red.html` (iconos de redes).
-- `admin/`: gestor de contenidos (Sveltia CMS).
+- `admin/`: gestor de contenidos (Sveltia CMS). En `admin/vista-previa/`, las plantillas de su vista previa.
 - `assets/`: estilos, scripts (`site.js` común, `bitacora.js` filtro) e imágenes. Las imágenes de las entradas van en `assets/img/posts/`.
 
 ## Despliegue
@@ -44,6 +44,34 @@ Qué se puede editar:
 - **Páginas**: inicio, perfil y contacto, y menú y pie. En los títulos, `**palabra**` sale en dorado y `[texto](#ancla)` es un enlace.
 
 La configuración está en `admin/config.yml`. Las redes también están en `_config.yml` (`social.links`, para el SEO): si cambian, actualizar ambos sitios.
+
+### Vista previa del gestor
+El panel derecho del gestor (*Preview*) enseña cada entrada y cada página con el diseño real de la web mientras se escribe. Al pulsar un elemento de la vista previa se abre su campo en el editor (y al revés: el panel se desplaza con el campo que se edita).
+
+Está en `admin/vista-previa/`, se carga desde `admin/index.html` y no necesita compilación:
+
+| Archivo | Qué hace | Copia de |
+|---|---|---|
+| `comun.js` | Carga los estilos en la vista previa y define las piezas comunes (`VP.campo`, `VP.mdLinea`, `VP.fecha`, `VP.imagen`…) | — |
+| `vista-previa.css` | Ajustes solo para el gestor (márgenes, tinte dorado al pasar el ratón, avisos) | — |
+| `entrada.js` | Entradas de la bitácora | `_layouts/post.html` |
+| `inicio.js` | Páginas → Inicio (incluye las últimas entradas reales) | `index.html` y `_includes/post-row.html` |
+| `perfil.js` | Páginas → Perfil y contacto | `contacto.html` |
+| `sitio.js` | Páginas → Menú y pie | cabecera y pie de `_layouts/default.html` |
+
+**La regla**: cada plantilla repite el HTML de su layout **con las mismas clases**, y el aspecto lo pone siempre `assets/css/style.css`, la misma hoja que usa la web. Por eso:
+- Si se cambia **el diseño** (colores, tamaños, CSS), la vista previa se actualiza sola.
+- Si se cambia **la estructura** de un layout o página (un bloque nuevo, otra clase, un campo nuevo), hay que hacer el mismo cambio en su plantilla. Cada plantilla indica en su primera línea de qué archivo es copia.
+
+**Añadir una vista previa** para una colección o página nueva:
+1. Crear `admin/vista-previa/nombre.js` copiando una existente. Las plantillas se escriben con [HTM](https://sveltiacms.app/docs/api#using-htm): HTML dentro de `` html`…` ``, con `${valor}` para los datos y `class` como en HTML.
+2. Registrarla con `CMS.registerPreviewTemplate('nombre', Componente)`. `nombre` es el `name` de la colección o, en «Páginas», el del archivo.
+3. Añadir `...${campo('ruta.del.campo')}` a cada elemento que muestre un campo, para poder pulsarlo. Las listas llevan índice: `lineas.tarjetas.0`.
+4. Añadir su `<script>` en `admin/index.html`, después de `comun.js`.
+
+Lo que no se puede ver igual que en la web se indica con un aviso discontinuo (enlaces «Anterior / Siguiente», que se calculan al publicar), y los iconos de redes se muestran como siglas para no duplicar los SVG. Los enlaces no navegan dentro de la vista previa: un clic abre su campo.
+
+Documentación de Sveltia: [plantillas](https://sveltiacms.app/docs/api/preview-templates) y [estilos](https://sveltiacms.app/docs/api/preview-styles) de la vista previa.
 
 ## Componentes del texto (en preparación)
 Las piezas especiales dentro de una entrada (carrusel de imágenes, comparador antes/después, visor 3D…) siguen esta convención para que funcionen igual en el gestor, en Jekyll y si algún día se cambia de generador:
