@@ -1,0 +1,88 @@
+/*
+ * Formulario del gestor más compacto: coloca algunos campos en dos columnas.
+ * Solo afecta a la interfaz de Sveltia, no a la web ni a los archivos guardados.
+ *
+ * Sveltia no tiene opciones de maquetación en config.yml, pero pinta cada campo como
+ * <section data-key-path="nombre-del-campo">, todos hermanos dentro del mismo contenedor.
+ * Aquí se usa sobre todo ese atributo y algún nombre de clase legible (.item-list, .auto-resize),
+ * nunca las clases con código (svelte-1pqlss8), que cambian en cada versión.
+ * Si una versión futura cambia el formulario, lo peor que pasa es que los campos vuelven a ir uno debajo de otro.
+ *
+ * Para otro formulario: añadir su campo "ancla" a la lista de :has() y sus parejas abajo.
+ */
+
+/* El formulario de la entrada (tiene image_alt) y el del perfil (tiene avatar_alt) */
+:where(*):has(> [data-key-path="image_alt"]),
+:where(*):has(> [data-key-path="avatar_alt"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: stretch;
+  /* Su ancho decide si caben dos columnas (ver @container al final) */
+  container-type: inline-size;
+}
+/* Por defecto cada campo ocupa todo el ancho */
+:where(*):has(> [data-key-path="image_alt"]) > *,
+:where(*):has(> [data-key-path="avatar_alt"]) > * {
+  grid-column: 1 / -1;
+}
+
+/* Parejas lado a lado: fecha | publicada, imagen | descripción de la imagen */
+[data-key-path="date"],
+[data-key-path="image"],
+[data-key-path="avatar"] {
+  grid-column: 1 !important;
+}
+[data-key-path="published"],
+[data-key-path="image_alt"],
+[data-key-path="avatar_alt"] {
+  grid-column: 2 !important;
+}
+/* La imagen y su descripción se leen como un solo bloque: sin línea entre ellas */
+[data-key-path="image_alt"],
+[data-key-path="avatar_alt"] {
+  border-top-color: transparent !important;
+}
+
+/*
+ * Textos cortos (descripción corta, descripción de la imagen): la caja empieza con 2 líneas
+ * en vez de 5 y sigue creciendo al escribir. Sveltia mide la altura con un clon oculto
+ * del texto (.auto-resize): hay que quitarle la altura mínima a los dos.
+ */
+[data-key-path="description"] .auto-resize,
+[data-key-path="image_alt"] .auto-resize,
+[data-key-path="avatar_alt"] .auto-resize {
+  min-height: 3.6em !important;
+}
+
+/*
+ * Listas de palabras sueltas (hashtags, herramientas, temas) como etiquetas en fila
+ * en lugar de una fila entera por palabra. Se esconde el botón ⋮ de cada una
+ * (mover arriba/abajo): se pueden seguir arrastrando por el asa.
+ */
+:is([data-key-path="tags"], [data-key-path="herramientas"], [data-key-path="temas"]) .item-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:is([data-key-path="tags"], [data-key-path="herramientas"], [data-key-path="temas"]) .item {
+  flex: 0 1 13em;
+  min-width: 0;
+  gap: 0 !important;
+}
+:is([data-key-path="tags"], [data-key-path="herramientas"], [data-key-path="temas"]) [data-action="move-options"] {
+  display: none !important;
+}
+
+/* Panel estrecho (móvil o panel de edición encogido): otra vez una columna */
+@container (max-width: 520px) {
+  [data-key-path="date"],
+  [data-key-path="image"],
+  [data-key-path="avatar"],
+  [data-key-path="published"],
+  [data-key-path="image_alt"],
+  [data-key-path="avatar_alt"] {
+    grid-column: 1 / -1 !important;
+  }
+}

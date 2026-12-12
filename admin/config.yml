@@ -77,12 +77,12 @@ collections:
         format: "YYYY-MM-DD HH:mm:ss ZZ"
         input_timezone: Europe/Madrid
         default: "{{now}}"
-        hint: "La fecha forma parte del nombre del archivo y de la dirección de la entrada: cambiarla después no cambia la dirección."
+        hint: "Forma parte de la dirección de la entrada: cambiarla después no la cambia."
       - name: published
         label: Publicada
         widget: boolean
         default: true
-        hint: "Desactivado = borrador: se guarda en GitHub pero no aparece en la web."
+        hint: "Desactivada = borrador: se guarda pero no sale en la web."
       - name: description
         label: Descripción corta
         widget: text
@@ -97,12 +97,12 @@ collections:
         label: Imagen de cabecera
         widget: image
         required: false
-        hint: "Formato apaisado, idealmente 1600×900. Se usa como miniatura, cabecera y vista previa en redes. Se convierte a WebP sola."
+        hint: "Apaisada, idealmente 1600×900. Miniatura, cabecera y vista previa en redes."
       - name: image_alt
         label: Descripción de la imagen
-        widget: string
+        widget: text
         required: false
-        hint: "Qué se ve en la imagen, para lectores de pantalla y buscadores."
+        hint: "Qué se ve, para lectores de pantalla y buscadores."
       - name: tags
         label: Hashtags
         widget: list
@@ -239,7 +239,7 @@ collections:
           - {
               name: avatar_alt,
               label: Descripción de la imagen,
-              widget: string,
+              widget: text,
             }
           - { name: entradilla, label: Entradilla, widget: text }
           - {

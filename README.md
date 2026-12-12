@@ -10,7 +10,7 @@ Web y bitácora de la investigación doctoral de Alejandro Baeza (Str3Dlok). Est
 - `_posts/`: una entrada por archivo, con el nombre `AAAA-MM-DD-titulo.md`.
 - `_plantillas/entrada.md`: plantilla con todos los campos de una entrada para quien escriba a mano (no se publica).
 - `_includes/`: piezas reutilizables. `md-linea.html` (Markdown en línea para títulos), `url.html` (enlaces escritos en el gestor), `icono-red.html` (iconos de redes).
-- `admin/`: gestor de contenidos (Sveltia CMS). En `admin/vista-previa/`, las plantillas de su vista previa.
+- `admin/`: gestor de contenidos (Sveltia CMS). En `admin/vista-previa/`, las plantillas de su vista previa; en `admin/componentes/`, los componentes del texto; `admin/formulario.css`, la maquetación del formulario.
 - `assets/`: estilos, scripts (`site.js` común, `bitacora.js` filtro) e imágenes. Las imágenes de las entradas van en `assets/img/posts/`.
 
 ## Despliegue
@@ -72,6 +72,14 @@ Está en `admin/vista-previa/`, se carga desde `admin/index.html` y no necesita 
 Lo que no se puede ver igual que en la web se indica con un aviso discontinuo (enlaces «Anterior / Siguiente», que se calculan al publicar), y los iconos de redes se muestran como siglas para no duplicar los SVG. Los enlaces no navegan dentro de la vista previa: un clic abre su campo.
 
 Documentación de Sveltia: [plantillas](https://sveltiacms.app/docs/api/preview-templates) y [estilos](https://sveltiacms.app/docs/api/preview-styles) de la vista previa.
+
+### Formulario compacto
+Sveltia pone cada campo debajo del anterior y no tiene opciones de maquetación en `config.yml`. `admin/formulario.css` (cargado en `admin/index.html`, solo afecta al gestor) reorganiza el formulario sin cambiar lo que se guarda:
+- Dos columnas para las parejas: **Fecha | Publicada** e **Imagen | Descripción de la imagen** (también en el perfil). Si el panel de edición mide menos de 520 px, vuelve a una columna.
+- Las descripciones cortas empiezan con 2 líneas en vez de 5 y crecen al escribir.
+- Hashtags, herramientas y temas se muestran como etiquetas en fila, no una fila por palabra.
+
+Selecciona los campos por su nombre (`[data-key-path="date"]`), así que para otro formulario basta con añadir sus campos a las listas del archivo. Si una versión nueva de Sveltia cambia su HTML, lo peor que pasa es que el formulario vuelve a verse en una columna.
 
 ## Componentes del texto
 Dentro de una entrada se pueden poner piezas especiales en cualquier punto del texto, y moverlas o borrarlas como un párrafo más. En el gestor están en el menú **Insertar** del editor:
