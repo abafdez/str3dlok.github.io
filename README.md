@@ -11,7 +11,8 @@ Web y bitácora de la investigación doctoral de Alejandro Baeza (Str3Dlok). Est
 - `_plantillas/entrada.md`: plantilla con todos los campos de una entrada para quien escriba a mano (no se publica).
 - `_includes/`: piezas reutilizables. `md-linea.html` (Markdown en línea para títulos), `url.html` (enlaces escritos en el gestor), `icono-red.html` (iconos de redes).
 - `admin/`: gestor de contenidos (Sveltia CMS). En `admin/vista-previa/`, las plantillas de su vista previa; en `admin/componentes/`, los componentes del texto; `admin/formulario.css`, la maquetación del formulario.
-- `assets/`: estilos, scripts (`site.js` común, `bitacora.js` filtro) e imágenes. Las imágenes de las entradas van en `assets/img/posts/`.
+- `assets/`: estilos, scripts (`site.js` común, `bitacora.js` filtro, `componentes.js` componentes del texto) e imágenes. Las imágenes de las entradas van en `assets/img/posts/`.
+- `mise.toml`: Ruby del proyecto y tareas de desarrollo con mise (ver «Modo desarrollo»). Opcional: GitHub Pages no lo usa.
 
 ## Despliegue
 `.github/workflows/pages.yml` construye la web y, si toca, la publica. Funciona igual en este repositorio y en cualquier copia (fork) de pruebas:
@@ -126,6 +127,26 @@ Las imágenes con pie que inserta el propio gestor (botón de imagen) se guardan
 
 ## Modo desarrollo (ver la web en local)
 GitHub Pages construye la web sola en cada `push`, así que esto solo hace falta para probar cambios antes de subirlos. Se necesita Ruby (con Bundler) y las herramientas para compilar algunas gemas.
+
+### Con mise (lo más rápido)
+[mise](https://mise.jdx.dev) instala la versión de Ruby del proyecto (3.3, la misma que usa la publicación) sin tocar la del sistema, y trae las órdenes habituales como tareas. Todo está en `mise.toml`.
+```bash
+mise trust && mise install   # la primera vez: acepta mise.toml e instala Ruby 3.3
+mise run setup               # instala las gemas en vendor/bundle (una vez, o tras cambiar el Gemfile)
+mise run serve               # http://localhost:4000 con recarga automática
+```
+Otras tareas (`mise tasks` las lista):
+
+| Tarea | Qué hace |
+|---|---|
+| `mise run drafts` | Como `serve`, mostrando también los borradores de `_drafts/` |
+| `mise run build` | Genera la web en `_site/` sin servidor |
+| `mise run check-links` | Genera la web y comprueba que no haya enlaces internos rotos |
+| `mise run update` | Actualiza Jekyll y los plugins a la versión que use GitHub Pages ahora |
+
+mise compila Ruby al instalarlo, así que en Linux/WSL hacen falta antes las herramientas de compilación: `sudo apt install build-essential libssl-dev libyaml-dev zlib1g-dev libffi-dev`. Los avisos y notas del paso 3 también valen aquí.
+
+Sin mise, los pasos a mano:
 
 ### 1. Instalar Ruby
 **Linux / WSL (Debian, Ubuntu)**
