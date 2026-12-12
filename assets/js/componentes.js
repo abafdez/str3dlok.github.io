@@ -108,7 +108,7 @@
       var esq = [[0, 0], [W, 0], [0, H], [W, H]].map(function (c) { return { c: c, d: n[0] * c[0] + n[1] * c[1] + c[1] * 1e-6 }; });
       esq.sort(function (a, b) { return a.d - b.d; });
       colocarEtiqueta(etA, modo === 'fundido' ? [0, 0] : esq[0].c);
-      colocarEtiqueta(etB, modo === 'fundido' ? [W, 0] : esq[3].c);
+      colocarEtiqueta(etB, modo === 'fundido' ? [W, H] : esq[3].c); // arriba a la derecha está el botón del menú
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       pintar();
     }
